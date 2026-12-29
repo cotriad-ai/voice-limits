@@ -1,0 +1,989 @@
+[
+  {
+    "id": "vapi-usage-only",
+    "provider": "Vapi",
+    "product": "Concurrent call lines",
+    "plan": "Usage only",
+    "metric": "calls",
+    "value": 4,
+    "direction": "both",
+    "scope": "All organisations on the subscription share these lines. Legacy accounts include 10 lines per organisation.",
+    "behavior": "When all lines are busy, Vapi blocks new calls in both directions until a line frees up.",
+    "settings": "Check concurrencyLimit and remainingConcurrentCalls in call responses. Add lines in the dashboard.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://docs.vapi.ai/billing/pricing-and-success-packages",
+      "https://docs.vapi.ai/calls/call-concurrency"
+    ]
+  },
+  {
+    "id": "vapi-core",
+    "provider": "Vapi",
+    "product": "Concurrent call lines",
+    "plan": "Core",
+    "metric": "calls",
+    "value": 10,
+    "direction": "both",
+    "scope": "All organisations on the subscription share these lines.",
+    "behavior": "When all lines are busy, Vapi blocks new calls in both directions until a line frees up.",
+    "settings": "Check concurrencyLimit and remainingConcurrentCalls in call responses. Add lines in the dashboard.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://docs.vapi.ai/billing/pricing-and-success-packages",
+      "https://docs.vapi.ai/calls/call-concurrency"
+    ]
+  },
+  {
+    "id": "vapi-pro",
+    "provider": "Vapi",
+    "product": "Concurrent call lines",
+    "plan": "Pro",
+    "metric": "calls",
+    "value": 30,
+    "direction": "both",
+    "scope": "All organisations on the subscription share these lines.",
+    "behavior": "When all lines are busy, Vapi blocks new calls in both directions until a line frees up.",
+    "settings": "Check concurrencyLimit and remainingConcurrentCalls in call responses. Add lines in the dashboard.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://docs.vapi.ai/billing/pricing-and-success-packages",
+      "https://docs.vapi.ai/calls/call-concurrency"
+    ]
+  },
+  {
+    "id": "vapi-premier",
+    "provider": "Vapi",
+    "product": "Concurrent call lines",
+    "plan": "Premier",
+    "metric": "calls",
+    "value": null,
+    "direction": "both",
+    "scope": "All organisations on the subscription share these lines.",
+    "behavior": "When all lines are busy, Vapi blocks new calls in both directions until a line frees up.",
+    "settings": "Check concurrencyLimit and remainingConcurrentCalls in call responses. Add lines in the dashboard.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://docs.vapi.ai/billing/pricing-and-success-packages",
+      "https://docs.vapi.ai/calls/call-concurrency"
+    ]
+  },
+  {
+    "id": "retell-payg",
+    "provider": "Retell AI",
+    "product": "Voice calls",
+    "plan": "Pay-as-you-go",
+    "metric": "calls",
+    "value": 20,
+    "direction": "both",
+    "scope": "Workspace default across inbound, outbound and web calls. Inbound reservations reduce outbound and web capacity.",
+    "behavior": "Inbound waits up to about 40 s before fallback or disconnect. Direct outbound needs burst to exceed base. Batch and Dialer wait.",
+    "settings": "Check Settings → Limits for route CPS, reserves and paid burst. Burst caps at the lower of 3× base and base + 300.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://docs.retellai.com/deploy/concurrency"
+    ]
+  },
+  {
+    "id": "elevenlabs-free",
+    "provider": "ElevenLabs",
+    "product": "ElevenAgents",
+    "plan": "Free",
+    "metric": "calls",
+    "value": 4,
+    "direction": "both",
+    "scope": "Workspace capacity before paid burst. A lower limit on the agent can restrict calls sooner.",
+    "behavior": "Eligible inbound calls queue when enabled. Otherwise they fail at capacity. Outbound calls need a free slot.",
+    "settings": "Check Security → Limits on the agent for queueing and burst. Paid burst allows up to 12 total calls on this plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://elevenlabs.io/pricing/agents",
+      "https://elevenlabs.io/docs/eleven-agents/guides/burst-pricing",
+      "https://elevenlabs.io/docs/eleven-agents/guides/call-queueing"
+    ]
+  },
+  {
+    "id": "elevenlabs-starter",
+    "provider": "ElevenLabs",
+    "product": "ElevenAgents",
+    "plan": "Starter",
+    "metric": "calls",
+    "value": 6,
+    "direction": "both",
+    "scope": "Workspace capacity before paid burst. A lower limit on the agent can restrict calls sooner.",
+    "behavior": "Eligible inbound calls queue when enabled. Otherwise they fail at capacity. Outbound calls need a free slot.",
+    "settings": "Check Security → Limits on the agent for queueing and burst. Paid burst allows up to 18 total calls on this plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://elevenlabs.io/pricing/agents",
+      "https://elevenlabs.io/docs/eleven-agents/guides/burst-pricing",
+      "https://elevenlabs.io/docs/eleven-agents/guides/call-queueing"
+    ]
+  },
+  {
+    "id": "elevenlabs-creator",
+    "provider": "ElevenLabs",
+    "product": "ElevenAgents",
+    "plan": "Creator",
+    "metric": "calls",
+    "value": 10,
+    "direction": "both",
+    "scope": "Workspace capacity before paid burst. A lower limit on the agent can restrict calls sooner.",
+    "behavior": "Eligible inbound calls queue when enabled. Otherwise they fail at capacity. Outbound calls need a free slot.",
+    "settings": "Check Security → Limits on the agent for queueing and burst. Paid burst allows up to 30 total calls on this plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://elevenlabs.io/pricing/agents",
+      "https://elevenlabs.io/docs/eleven-agents/guides/burst-pricing",
+      "https://elevenlabs.io/docs/eleven-agents/guides/call-queueing"
+    ]
+  },
+  {
+    "id": "elevenlabs-pro",
+    "provider": "ElevenLabs",
+    "product": "ElevenAgents",
+    "plan": "Pro",
+    "metric": "calls",
+    "value": 20,
+    "direction": "both",
+    "scope": "Workspace capacity before paid burst. A lower limit on the agent can restrict calls sooner.",
+    "behavior": "Eligible inbound calls queue when enabled. Otherwise they fail at capacity. Outbound calls need a free slot.",
+    "settings": "Check Security → Limits on the agent for queueing and burst. Paid burst allows up to 60 total calls on this plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://elevenlabs.io/pricing/agents",
+      "https://elevenlabs.io/docs/eleven-agents/guides/burst-pricing",
+      "https://elevenlabs.io/docs/eleven-agents/guides/call-queueing"
+    ]
+  },
+  {
+    "id": "elevenlabs-scale",
+    "provider": "ElevenLabs",
+    "product": "ElevenAgents",
+    "plan": "Scale",
+    "metric": "calls",
+    "value": 30,
+    "direction": "both",
+    "scope": "Workspace capacity before paid burst. A lower limit on the agent can restrict calls sooner.",
+    "behavior": "Eligible inbound calls queue when enabled. Otherwise they fail at capacity. Outbound calls need a free slot.",
+    "settings": "Check Security → Limits on the agent for queueing and burst. Paid burst allows up to 90 total calls on this plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://elevenlabs.io/pricing/agents",
+      "https://elevenlabs.io/docs/eleven-agents/guides/burst-pricing",
+      "https://elevenlabs.io/docs/eleven-agents/guides/call-queueing"
+    ]
+  },
+  {
+    "id": "elevenlabs-business",
+    "provider": "ElevenLabs",
+    "product": "ElevenAgents",
+    "plan": "Business",
+    "metric": "calls",
+    "value": 40,
+    "direction": "both",
+    "scope": "Workspace capacity before paid burst. A lower limit on the agent can restrict calls sooner.",
+    "behavior": "Eligible inbound calls queue when enabled. Otherwise they fail at capacity. Outbound calls need a free slot.",
+    "settings": "Check Security → Limits on the agent for queueing and burst. Paid burst allows up to 120 total calls on this plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://elevenlabs.io/pricing/agents",
+      "https://elevenlabs.io/docs/eleven-agents/guides/burst-pricing",
+      "https://elevenlabs.io/docs/eleven-agents/guides/call-queueing"
+    ]
+  },
+  {
+    "id": "bolna-payg",
+    "provider": "Bolna",
+    "product": "Voice calls",
+    "plan": "Pay-as-you-go",
+    "metric": "calls",
+    "value": 10,
+    "direction": "both",
+    "scope": "Plan lists up to 10 simultaneous calls. Confirm which calls share the account limit.",
+    "behavior": "Excess outbound calls wait for a slot. Ask Bolna what happens to inbound calls at capacity.",
+    "settings": "Bolna says paid outbound limits can rise with usage. Check your current account allowance before dialling.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bolna.ai/pricing",
+      "https://www.bolna.ai/ai-outbound-calling"
+    ]
+  },
+  {
+    "id": "bolna-pilot",
+    "provider": "Bolna",
+    "product": "Voice calls",
+    "plan": "Pilot",
+    "metric": "calls",
+    "value": 25,
+    "direction": "both",
+    "scope": "Plan lists up to 25 simultaneous calls. Confirm which calls share the account limit.",
+    "behavior": "Excess outbound calls wait for a slot. Ask Bolna what happens to inbound calls at capacity.",
+    "settings": "Confirm your current limit with your pilot contact.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bolna.ai/pricing",
+      "https://www.bolna.ai/ai-outbound-calling"
+    ]
+  },
+  {
+    "id": "bolna-enterprise",
+    "provider": "Bolna",
+    "product": "Voice calls",
+    "plan": "Enterprise",
+    "metric": "calls",
+    "value": null,
+    "direction": "both",
+    "scope": "Negotiated account limit. Confirm which calls share it.",
+    "behavior": "Excess outbound calls wait for a slot. Ask Bolna what happens to inbound calls at capacity.",
+    "settings": "Check your agreement or ask your account manager for the current limit.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bolna.ai/pricing",
+      "https://www.bolna.ai/ai-outbound-calling"
+    ]
+  },
+  {
+    "id": "bland-start",
+    "provider": "Bland AI",
+    "product": "Voice calls",
+    "plan": "Start",
+    "metric": "calls",
+    "value": 10,
+    "direction": "both",
+    "scope": "Plan limit. Confirm whether inbound and outbound calls count towards the same cap.",
+    "behavior": "Bland lists this cap without specifying whether excess calls wait or fail.",
+    "settings": "Check your plan and the hourly and daily caps before increasing concurrency.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bland.ai/pricing",
+      "https://www.bland.ai/ai-answering-service/inbound-answering-service"
+    ]
+  },
+  {
+    "id": "bland-start-hourly",
+    "provider": "Bland AI",
+    "product": "Voice calls",
+    "plan": "Start",
+    "metric": "hourly",
+    "value": 100,
+    "direction": "both",
+    "scope": "Plan limit. Confirm whether inbound and outbound calls count towards the same cap.",
+    "behavior": "Bland lists this cap without specifying whether excess calls wait or fail.",
+    "settings": "Check how many calls you have left this hour and confirm when the allowance resets.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bland.ai/pricing",
+      "https://www.bland.ai/ai-answering-service/inbound-answering-service"
+    ]
+  },
+  {
+    "id": "bland-start-daily",
+    "provider": "Bland AI",
+    "product": "Voice calls",
+    "plan": "Start",
+    "metric": "daily",
+    "value": 100,
+    "direction": "both",
+    "scope": "Plan limit. Confirm whether inbound and outbound calls count towards the same cap.",
+    "behavior": "Bland lists this cap without specifying whether excess calls wait or fail.",
+    "settings": "Check how many calls you have left today and confirm when the allowance resets.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bland.ai/pricing",
+      "https://www.bland.ai/ai-answering-service/inbound-answering-service"
+    ]
+  },
+  {
+    "id": "bland-build",
+    "provider": "Bland AI",
+    "product": "Voice calls",
+    "plan": "Build",
+    "metric": "calls",
+    "value": 50,
+    "direction": "both",
+    "scope": "Plan limit. Confirm whether inbound and outbound calls count towards the same cap.",
+    "behavior": "Bland lists this cap without specifying whether excess calls wait or fail.",
+    "settings": "Check your plan and the hourly and daily caps before increasing concurrency.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bland.ai/pricing",
+      "https://www.bland.ai/ai-answering-service/inbound-answering-service"
+    ]
+  },
+  {
+    "id": "bland-build-hourly",
+    "provider": "Bland AI",
+    "product": "Voice calls",
+    "plan": "Build",
+    "metric": "hourly",
+    "value": 1000,
+    "direction": "both",
+    "scope": "Plan limit. Confirm whether inbound and outbound calls count towards the same cap.",
+    "behavior": "Bland lists this cap without specifying whether excess calls wait or fail.",
+    "settings": "Check how many calls you have left this hour and confirm when the allowance resets.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bland.ai/pricing",
+      "https://www.bland.ai/ai-answering-service/inbound-answering-service"
+    ]
+  },
+  {
+    "id": "bland-build-daily",
+    "provider": "Bland AI",
+    "product": "Voice calls",
+    "plan": "Build",
+    "metric": "daily",
+    "value": 2000,
+    "direction": "both",
+    "scope": "Plan limit. Confirm whether inbound and outbound calls count towards the same cap.",
+    "behavior": "Bland lists this cap without specifying whether excess calls wait or fail.",
+    "settings": "Check how many calls you have left today and confirm when the allowance resets.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.bland.ai/pricing",
+      "https://www.bland.ai/ai-answering-service/inbound-answering-service"
+    ]
+  },
+  {
+    "id": "twilio-api",
+    "provider": "Twilio",
+    "product": "Programmable Voice",
+    "plan": "Default",
+    "metric": "cps",
+    "value": 1,
+    "direction": "outbound",
+    "scope": "Per account for POST /Calls. Inbound calls and TwiML Dial fall outside this rate.",
+    "behavior": "Twilio queues excess calls. The queue_time field estimates the delay before dialling.",
+    "settings": "Check Console > Voice > Settings > General. Self-service increases require an approved Business Profile.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.twilio.com/docs/voice/api/call-resource",
+      "https://www.twilio.com/docs/glossary/cps"
+    ]
+  },
+  {
+    "id": "twilio-sip",
+    "provider": "Twilio",
+    "product": "Elastic SIP Trunking",
+    "plan": "Default",
+    "metric": "cps",
+    "value": 1,
+    "direction": "outbound",
+    "scope": "Per trunk and region for calls to the public phone network. A regional parent pool can also limit starts.",
+    "behavior": "Twilio rejects excess starts. Check SIP 503 and alerts 32001 (trunk) or 32012 (parent pool).",
+    "settings": "Open the trunk’s Termination settings in Console. Check the parent account’s regional pool with sales.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.twilio.com/docs/sip-trunking/cps-trunk-termination",
+      "https://www.twilio.com/docs/sip-trunking/troubleshooting"
+    ]
+  },
+  {
+    "id": "twilio-voice-trial",
+    "provider": "Twilio",
+    "product": "Programmable Voice",
+    "plan": "Trial",
+    "metric": "calls",
+    "value": 5,
+    "direction": "both",
+    "scope": "The account limit counts both inbound and outbound calls.",
+    "behavior": "Twilio rejects the next call with error 10004.",
+    "settings": "To lift the trial cap, upgrade and submit a Business Primary Customer Profile in Trust Hub.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://help.twilio.com/articles/223180028",
+      "https://www.twilio.com/docs/api/errors/10004"
+    ]
+  },
+  {
+    "id": "twilio-sip-trial",
+    "provider": "Twilio",
+    "product": "Elastic SIP Trunking",
+    "plan": "Trial",
+    "metric": "calls",
+    "value": 4,
+    "direction": "both",
+    "scope": "The account limit counts both inbound and outbound calls.",
+    "behavior": "Twilio can reject the next call with SIP 503 when the trunk reaches its concurrency limit.",
+    "settings": "To lift the trial cap, upgrade and submit a Business Primary Customer Profile in Trust Hub.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://help.twilio.com/articles/223180028",
+      "https://www.twilio.com/docs/api/errors/10004",
+      "https://www.twilio.com/docs/sip-trunking/troubleshooting"
+    ]
+  },
+  {
+    "id": "twilio-no-profile",
+    "provider": "Twilio",
+    "product": "Programmable Voice and Elastic SIP Trunking",
+    "plan": "No approved customer profile",
+    "metric": "calls",
+    "value": 2,
+    "direction": "both",
+    "scope": "Inbound and outbound calls on accounts upgraded from trial on or after 3 February 2026.",
+    "behavior": "New calls can fail with Voice error 10004 or a SIP 503 concurrency error.",
+    "settings": "Check the Primary Customer Profile in Trust Hub. Confirm the upgrade date before applying this limit.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://help.twilio.com/articles/223180028",
+      "https://www.twilio.com/docs/api/errors/10004",
+      "https://www.twilio.com/docs/sip-trunking/troubleshooting"
+    ]
+  },
+  {
+    "id": "twilio-individual",
+    "provider": "Twilio",
+    "product": "Programmable Voice and Elastic SIP Trunking",
+    "plan": "Approved individual profile",
+    "metric": "calls",
+    "value": 3,
+    "direction": "both",
+    "scope": "Inbound and outbound calls on accounts upgraded from trial on or after 3 February 2026.",
+    "behavior": "New calls can fail with Voice error 10004 or a SIP 503 concurrency error.",
+    "settings": "Check the Primary Customer Profile in Trust Hub. Confirm the upgrade date before applying this limit.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://help.twilio.com/articles/223180028",
+      "https://www.twilio.com/docs/api/errors/10004",
+      "https://www.twilio.com/docs/sip-trunking/troubleshooting"
+    ]
+  },
+  {
+    "id": "telnyx-trial",
+    "provider": "Telnyx",
+    "product": "Outbound voice",
+    "plan": "Trial",
+    "metric": "calls",
+    "value": 2,
+    "direction": "outbound",
+    "scope": "Account default under the TPVE system for ordinary calls. Profile and connection caps can be lower.",
+    "behavior": "The account cap can trigger SIP 403 D1. A custom increase can override the default.",
+    "settings": "Check Account Levels and Outbound Voice Profiles. Support accepts increase requests from Verified accounts.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://support.telnyx.com/en/articles/1130717-limits-on-concurrent-outbound-calls",
+      "https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles"
+    ]
+  },
+  {
+    "id": "telnyx-paid",
+    "provider": "Telnyx",
+    "product": "Outbound voice",
+    "plan": "Paid",
+    "metric": "calls",
+    "value": 5,
+    "direction": "outbound",
+    "scope": "Account default under the TPVE system for ordinary calls. Profile and connection caps can be lower.",
+    "behavior": "The account cap can trigger SIP 403 D1. A custom increase can override the default.",
+    "settings": "Check Account Levels and Outbound Voice Profiles. Support accepts increase requests from Verified accounts.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://support.telnyx.com/en/articles/1130717-limits-on-concurrent-outbound-calls",
+      "https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles"
+    ]
+  },
+  {
+    "id": "telnyx-verified",
+    "provider": "Telnyx",
+    "product": "Outbound voice",
+    "plan": "Verified",
+    "metric": "calls",
+    "value": 10,
+    "direction": "outbound",
+    "scope": "Account default under the TPVE system for ordinary calls. Profile and connection caps can be lower.",
+    "behavior": "The account cap can trigger SIP 403 D1. A custom increase can override the default.",
+    "settings": "Check Account Levels and Outbound Voice Profiles. Ask support to raise the account limit.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://support.telnyx.com/en/articles/1130717-limits-on-concurrent-outbound-calls",
+      "https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles"
+    ]
+  },
+  {
+    "id": "telnyx-enterprise",
+    "provider": "Telnyx",
+    "product": "Outbound voice",
+    "plan": "Enterprise",
+    "metric": "calls",
+    "value": 10,
+    "direction": "outbound",
+    "scope": "Account default under the TPVE system for ordinary calls. Profile and connection caps can be lower.",
+    "behavior": "The account cap can trigger SIP 403 D1. A custom increase can override the default.",
+    "settings": "Check Account Levels and Outbound Voice Profiles. Ask support to raise the account limit.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://support.telnyx.com/en/articles/1130717-limits-on-concurrent-outbound-calls",
+      "https://support.telnyx.com/en/articles/4320411-more-about-outbound-voice-profiles"
+    ]
+  },
+  {
+    "id": "telnyx-sip",
+    "provider": "Telnyx",
+    "product": "SIP Trunking",
+    "plan": "Standard proxy",
+    "metric": "cps",
+    "value": 20,
+    "direction": "outbound",
+    "scope": "SIP INVITEs per source IP per second. Credentials add a username check. One dial can send several INVITEs.",
+    "behavior": "Telnyx can reject excess INVITEs with SIP 503 P05. Pace requests at your dialler.",
+    "settings": "Check SIP traces and ask support about a higher rate. Voice API dials have a separate limit.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://support.telnyx.com/en/articles/15668484-calls-per-second-cps-limits"
+    ]
+  },
+  {
+    "id": "telnyx-dial",
+    "provider": "Telnyx",
+    "product": "Call Control and TeXML",
+    "plan": "Account-specific",
+    "metric": "cps",
+    "value": null,
+    "direction": "outbound",
+    "scope": "Dials per second for each region on the account. Count Call Control Dial and TeXML together.",
+    "behavior": "Call Control error 90103 signals excess dials. Review rejected dials for each region separately.",
+    "settings": "Read dps_limit in List dial metrics for the active region. Recent windows can lag by about 20 seconds.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developers.telnyx.com/api-reference/call-information/list-dial-metrics",
+      "https://developers.telnyx.com/docs/development/api-fundamentals/api-errors/index"
+    ]
+  },
+  {
+    "id": "telnyx-inbound",
+    "provider": "Telnyx",
+    "product": "Inbound voice",
+    "plan": "Channel billing",
+    "metric": "calls",
+    "value": null,
+    "direction": "inbound",
+    "scope": "Each purchased channel supports one call across all eligible numbers on channel billing.",
+    "behavior": "Once all channels are busy, the pool cannot take another call. Per-minute numbers use a separate billing method.",
+    "settings": "Check Numbers > Channels in Mission Control and confirm which numbers share the pool.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://support.telnyx.com/en/articles/1130678-channel-billing-and-how-to-use-it"
+    ]
+  },
+  {
+    "id": "exotel-starter",
+    "provider": "Exotel",
+    "product": "Voice API",
+    "plan": "Starter",
+    "metric": "calls",
+    "value": 10,
+    "direction": "outbound",
+    "scope": "Default for calls placed on this account. Confirm how inbound traffic affects your allocation.",
+    "behavior": "Exotel may queue a new call or reject it with a busy signal.",
+    "settings": "Check Dashboard > Settings > Account Details. Ask your account manager about capacity increases.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developer.exotel.com/docs/faqs/voice-faqs"
+    ]
+  },
+  {
+    "id": "exotel-growth",
+    "provider": "Exotel",
+    "product": "Voice API",
+    "plan": "Growth",
+    "metric": "calls",
+    "value": 30,
+    "direction": "outbound",
+    "scope": "Default for calls placed on this account. Confirm how inbound traffic affects your allocation.",
+    "behavior": "Exotel may queue a new call or reject it with a busy signal.",
+    "settings": "Check Dashboard > Settings > Account Details. Ask your account manager about capacity increases.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developer.exotel.com/docs/faqs/voice-faqs"
+    ]
+  },
+  {
+    "id": "exotel-enterprise",
+    "provider": "Exotel",
+    "product": "Voice API",
+    "plan": "Enterprise",
+    "metric": "calls",
+    "value": null,
+    "direction": "outbound",
+    "scope": "Your agreement sets the limit. Confirm how inbound traffic affects your allocation.",
+    "behavior": "Exotel may queue a new call or reject it with a busy signal.",
+    "settings": "Check Dashboard > Settings > Account Details. Ask your account manager about capacity increases.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developer.exotel.com/docs/faqs/voice-faqs"
+    ]
+  },
+  {
+    "id": "deepgram-voice-agent",
+    "provider": "Deepgram",
+    "product": "Voice Agent API",
+    "plan": "Pay as you go",
+    "metric": "streams",
+    "value": 45,
+    "direction": "both",
+    "scope": "Up to 45 open agent connections per endpoint on the primary project. All keys share the pool.",
+    "behavior": "Deepgram specifies no overflow action here. It closes each session at two hours.",
+    "settings": "Check the endpoint and project with sales. Secondary self-serve projects allow only one stream.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developers.deepgram.com/reference/api-rate-limits",
+      "https://developers.deepgram.com/docs/voice-agent-errors-warnings"
+    ]
+  },
+  {
+    "id": "deepgram-nova-3",
+    "provider": "Deepgram",
+    "product": "Nova-3 streaming STT",
+    "plan": "Pay as you go",
+    "metric": "streams",
+    "value": 150,
+    "direction": "both",
+    "scope": "Up to 150 streams per endpoint on the primary project. Diarization and other features can lower the limit.",
+    "behavior": "Deepgram documents HTTP 429 for excess requests. Back off before retrying.",
+    "settings": "Check the endpoint and project with sales. Secondary self-serve projects allow only one stream.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developers.deepgram.com/reference/api-rate-limits",
+      "https://developers.deepgram.com/docs/errors"
+    ]
+  },
+  {
+    "id": "deepgram-flux",
+    "provider": "Deepgram",
+    "product": "Flux streaming STT",
+    "plan": "Pay as you go",
+    "metric": "streams",
+    "value": 150,
+    "direction": "both",
+    "scope": "Up to 150 streams per endpoint on the primary project. Combined services can lower the limit.",
+    "behavior": "Deepgram documents HTTP 429 for excess requests. Back off before retrying.",
+    "settings": "Check the endpoint and project with sales. Secondary self-serve projects allow only one stream.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developers.deepgram.com/reference/api-rate-limits",
+      "https://developers.deepgram.com/docs/errors"
+    ]
+  },
+  {
+    "id": "deepgram-aura-2",
+    "provider": "Deepgram",
+    "product": "Aura-2 streaming TTS",
+    "plan": "Pay as you go",
+    "metric": "streams",
+    "value": 45,
+    "direction": "both",
+    "scope": "Up to 45 streams per endpoint on the primary project. REST has a separate limit.",
+    "behavior": "Deepgram documents HTTP 429 for excess requests. Back off before retrying.",
+    "settings": "Check the endpoint and project with sales. Secondary self-serve projects allow only one stream.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://developers.deepgram.com/reference/api-rate-limits",
+      "https://developers.deepgram.com/docs/errors"
+    ]
+  },
+  {
+    "id": "azure-stt",
+    "provider": "Microsoft Azure",
+    "product": "Real-time speech to text",
+    "plan": "Standard S0",
+    "metric": "streams",
+    "value": 100,
+    "direction": "both",
+    "scope": "Per Speech resource, base model endpoint. Speech recognition and speech translation share this pool.",
+    "behavior": "HTTP 429 can occur even below the quota while capacity scales. Increase traffic gradually.",
+    "settings": "Check Monitoring > Metrics on your Speech resource. Count translation traffic too. Ask support for a higher quota.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits"
+    ]
+  },
+  {
+    "id": "azure-voice-live",
+    "provider": "Microsoft Azure",
+    "product": "Voice Live",
+    "plan": "Standard S0",
+    "metric": "rpm",
+    "value": 100,
+    "direction": "both",
+    "scope": "New connections per minute per Speech resource. The underlying model has its own quota.",
+    "behavior": "Azure sets no separate limit on simultaneous sessions. Each session lasts up to 60 minutes.",
+    "settings": "Request an increase in Voice Live connections per minute through Azure support.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits"
+    ]
+  },
+  {
+    "id": "sarvam-stt",
+    "provider": "Sarvam AI",
+    "product": "Realtime STT WebSocket",
+    "plan": "Pay as you go",
+    "metric": "rpm",
+    "value": 150,
+    "direction": "both",
+    "scope": "New WebSocket requests per minute for this API across all account keys. Open sockets do not count as new requests.",
+    "behavior": "Bursts can fail below the stated rate. Sarvam closes rejected sockets with code 1003. Check the reason.",
+    "settings": "Check Dashboard > Rate Limits. Space out connection attempts or request a higher plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://docs.sarvam.ai/api/getting-started/rate-limits"
+    ]
+  },
+  {
+    "id": "sarvam-tts",
+    "provider": "Sarvam AI",
+    "product": "Bulbul v3 and v4 Flash TTS WebSocket",
+    "plan": "Pay as you go",
+    "metric": "rpm",
+    "value": 150,
+    "direction": "both",
+    "scope": "New WebSocket requests per minute for this API across all account keys. Open sockets do not count as new requests.",
+    "behavior": "Bursts can fail below the stated rate. Sarvam closes rejected sockets with code 1003. Check the reason.",
+    "settings": "Check Dashboard > Rate Limits. Space out connection attempts or request a higher plan.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://docs.sarvam.ai/api/getting-started/rate-limits"
+    ]
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-in-pro",
+    "plan": "India · Professional",
+    "metric": "calls",
+    "value": 50,
+    "direction": "both",
+    "scope": "India data region. Check separate capacity for 140, 1600 and 1601 series numbers. Count every active PSTN leg, including setup, across both products.",
+    "behavior": "At capacity, the API rejects new calls (403) or drops queued calls at dial time (5030). SIP rejects with 5190."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-in-pro-cps",
+    "plan": "India · Professional",
+    "metric": "cps",
+    "value": 2,
+    "direction": "outbound",
+    "scope": "India data region. Check separate capacity for 140, 1600 and 1601 series numbers. Both products share the outbound rate.",
+    "behavior": "The Voice API queues extra requests. SIP Trunking rejects excess starts with 5180."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-in-enterprise",
+    "plan": "India · Enterprise",
+    "metric": "calls",
+    "value": null,
+    "direction": "both",
+    "scope": "India data region. Check separate capacity for 140, 1600 and 1601 series numbers. Count every active PSTN leg, including setup, across both products.",
+    "behavior": "At capacity, the API rejects new calls (403) or drops queued calls at dial time (5030). SIP rejects with 5190."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-in-enterprise-cps",
+    "plan": "India · Enterprise",
+    "metric": "cps",
+    "value": null,
+    "direction": "outbound",
+    "scope": "India data region. Check separate capacity for 140, 1600 and 1601 series numbers. Both products share the outbound rate.",
+    "behavior": "The Voice API queues extra requests. SIP Trunking rejects excess starts with 5180."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-free",
+    "plan": "US · Free Tier",
+    "metric": "calls",
+    "value": 2,
+    "direction": "both",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Count every active PSTN leg, including setup, across both products.",
+    "behavior": "At capacity, the API rejects new calls (403) or drops queued calls at dial time (5030). SIP rejects with 5190."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-free-cps",
+    "plan": "US · Free Tier",
+    "metric": "cps",
+    "value": 1,
+    "direction": "outbound",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Both products share the outbound rate.",
+    "behavior": "The Voice API queues extra requests. SIP Trunking rejects excess starts with 5180."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-pro-low",
+    "plan": "US · Professional under $100",
+    "metric": "calls",
+    "value": 5,
+    "direction": "both",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Count every active PSTN leg, including setup, across both products.",
+    "behavior": "At capacity, the API rejects new calls (403) or drops queued calls at dial time (5030). SIP rejects with 5190."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-pro-low-cps",
+    "plan": "US · Professional under $100",
+    "metric": "cps",
+    "value": 1,
+    "direction": "outbound",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Both products share the outbound rate.",
+    "behavior": "The Voice API queues extra requests. SIP Trunking rejects excess starts with 5180."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-pro-mid",
+    "plan": "US · Professional $100 to $500",
+    "metric": "calls",
+    "value": 10,
+    "direction": "both",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Count every active PSTN leg, including setup, across both products.",
+    "behavior": "At capacity, the API rejects new calls (403) or drops queued calls at dial time (5030). SIP rejects with 5190."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-pro-mid-cps",
+    "plan": "US · Professional $100 to $500",
+    "metric": "cps",
+    "value": 2,
+    "direction": "outbound",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Both products share the outbound rate.",
+    "behavior": "The Voice API queues extra requests. SIP Trunking rejects excess starts with 5180."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-pro-high",
+    "plan": "US · Professional above $500",
+    "metric": "calls",
+    "value": 25,
+    "direction": "both",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Count every active PSTN leg, including setup, across both products.",
+    "behavior": "At capacity, the API rejects new calls (403) or drops queued calls at dial time (5030). SIP rejects with 5190."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-pro-high-cps",
+    "plan": "US · Professional above $500",
+    "metric": "cps",
+    "value": 2,
+    "direction": "outbound",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Both products share the outbound rate.",
+    "behavior": "The Voice API queues extra requests. SIP Trunking rejects excess starts with 5180."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-enterprise",
+    "plan": "US · Enterprise",
+    "metric": "calls",
+    "value": 50,
+    "direction": "both",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Count every active PSTN leg, including setup, across both products.",
+    "behavior": "At capacity, the API rejects new calls (403) or drops queued calls at dial time (5030). SIP rejects with 5190."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-us-enterprise-cps",
+    "plan": "US · Enterprise",
+    "metric": "cps",
+    "value": 2,
+    "direction": "outbound",
+    "scope": "US data region accounts from 1 Oct 2026. Professional tiers use lifetime Voice and SIP spend. Earlier accounts have custom limits. Both products share the outbound rate.",
+    "behavior": "The Voice API queues extra requests. SIP Trunking rejects excess starts with 5180."
+  },
+  {
+    "provider": "Plivo",
+    "product": "Voice API and SIP Trunking",
+    "settings": "Check Organization settings → Account limits. Review concurrent usage under Logs → Voice → Export.",
+    "checked": "2026-12-29",
+    "sources": [
+      "https://www.plivo.com/docs/voice/concepts/account-limits"
+    ],
+    "id": "plivo-inbound",
+    "plan": "All regions",
+    "metric": "cps",
+    "value": 10,
+    "direction": "inbound",
+    "scope": "Per account. Plivo also counts calls from SIP and Browser SDK endpoints as inbound requests.",
+    "behavior": "Plivo rejects calls above this rate."
+  }
+]

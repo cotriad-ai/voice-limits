@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Voice provider limits",
+  "description": "One sourced limit per provider, product, plan, metric and direction. IDs must remain unique across the directory.",
+  "type": "array",
+  "minItems": 1,
+  "uniqueItems": true,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id", "provider", "product", "plan", "metric", "value", "direction",
+      "scope", "behavior", "settings", "checked", "sources"
+    ],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "provider": { "$ref": "#/$defs/text" },
+      "product": { "$ref": "#/$defs/text" },
+      "plan": { "$ref": "#/$defs/text" },
+      "metric": {
+        "enum": ["calls", "cps", "streams", "rpm", "hourly", "daily"],
+        "description": "Simultaneous calls, starts per second, concurrent streams, requests per minute, calls per hour or calls per day. Scope specifies the exact operation counted."
+      },
+      "value": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "maximum": 9007199254740991,
+        "description": "Published count. Use null when the limit depends on the account or agreement. Document any ceiling or default in scope."
+      },
+      "direction": { "enum": ["inbound", "outbound", "both"] },
+      "scope": { "$ref": "#/$defs/text", "description": "Which calls, projects or accounts share the limit." },
+      "behavior": { "$ref": "#/$defs/text", "description": "What happens at capacity, including any uncertainty." },
+      "settings": { "$ref": "#/$defs/text", "description": "Where to verify or change the limit." },
+      "checked": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+      "sources": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "type": "string", "format": "uri", "pattern": "^https://[^\\s<>@]+$" }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "^\\S(.*\\S)?$" }
+  }
+}
