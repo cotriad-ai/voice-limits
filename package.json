@@ -1,0 +1,17 @@
+{
+  "name": "voice-limits",
+  "version": "1.0.0",
+  "description": "An open registry of voice provider limits and a calculator for call capacity and start rates.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "directory": "node scripts/directory.mjs",
+    "build": "node scripts/offline.mjs"
+  },
+  "exports": { ".": "./src/model.mjs", "./providers.json": "./data/providers.json" },
+  "bin": { "voice-limits": "./bin/estimate.mjs" }
+}

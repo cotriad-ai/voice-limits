@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voice agent capacity calculator and provider limits | cotriad.ai</title>
+  <meta name="description" content="Check the number of calls a voice agent can handle, compare provider limits and see which calls might queue or fail.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/demo.css">
+  <link rel="stylesheet" href="./src/calculator.css">
+</head>
+<body>
+  <header>
+    <a href="https://cotriad.ai/" aria-label="cotriad.ai home"><img src="./assets/cotriad-logo.svg" width="146" height="32" alt="cotriad.ai"></a>
+    <nav aria-label="Resources">
+      <a class="article" href="https://cotriad.ai/tools/ai-agent-tco">AI agent TCO calculator</a>
+      <a class="key" href="#providers">Provider limits <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">Open-source tools</div>
+    <h1>Voice agent <span>capacity <strong>calculator</strong></span></h1>
+    <p class="intro">How many calls can your agent handle at once? Check your busiest hour and see what happens when several calls start in the same second.</p>
+    <div id="calculator" role="region" aria-label="Interactive voice capacity estimate"><noscript>Enable JavaScript for the calculator or read the provider directory in the project documentation.</noscript></div>
+  </main>
+  <footer>
+    <a href="https://github.com/cotriad-ai/voice-limits">View source on GitHub ↗</a>
+    <a href="https://cotriad.ai/tools/ai-agent-tco">Estimate voice costs</a>
+    <a href="https://cotriad.ai/company/contact">Review call capacity with cotriad.ai</a>
+  </footer>
+  <script type="module">
+    import { mountCalculator } from './src/calculator.mjs';
+    mountCalculator(document.getElementById('calculator'));
+  </script>
+</body>
+</html>
