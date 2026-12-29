@@ -8,7 +8,7 @@ const types = { '.json': 'application/json', '.html': 'text/html', '.mjs': 'text
 createServer(async ({ url }, response) => {
   const path = url.split('?')[0];
   const file = path === '/' ? '/index.html' : path;
-  if (file === '/data/providers.json' || file === '/index.html' || /^\/assets\/[a-z-]+\.(?:woff2|svg)$/.test(file) || /^\/src\/[a-z-]+\.(?:mjs|css)$/.test(file)) {
+  if (/^\/examples\/[a-z-]+\.json$/.test(file) || file === '/data/providers.json' || file === '/index.html' || /^\/assets\/[a-z-]+\.(?:woff2|svg)$/.test(file) || /^\/src\/[a-z-]+\.(?:mjs|css)$/.test(file)) {
     try {
       const data = await readFile(new URL('.' + file, import.meta.url));
       response.writeHead(200, { 'Content-Type': types[extname(file)] + '; charset=utf-8', 'Cache-Control': 'no-cache' });

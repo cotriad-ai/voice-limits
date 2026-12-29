@@ -1,24 +1,40 @@
-# Voice limits
+[![Cotriad voice agent capacity calculator showing an example with 96 attempts per hour](assets/voice-limits-cover.png)](https://cotriad.ai/tools/voice-limits)
+
+# Voice agent capacity calculator
 
 How many calls can a voice agent handle at once? How many can it start in the same second? A team can have enough phone lines for the entire hour and still hit a limit in the first second of a campaign.
 
-**[Browse the provider directory](docs/providers.md)** · [Download the registry](data/providers.json) · [See the schema](data/schema.json) · [Contribute a correction](CONTRIBUTING.md)
+**[Download the offline calculator](https://github.com/cotriad-ai/voice-limits/releases/latest/download/voice-limits.html)** · [Try the website calculator](https://cotriad.ai/tools/voice-limits) · [Provider directory](docs/providers.md) · [JSON registry](data/providers.json) · [Schema](data/schema.json)
+
+Download the HTML file and open it in a browser. Choose **Examples** to explore six call paths, or enter your own limits. The standalone edition includes the full directory. The marketing site uses a smaller snapshot. Plans containing IDs exclusive to this edition need the standalone app or CLI.
 
 This open-source project from [cotriad.ai](https://cotriad.ai/) pairs a searchable directory with a calculator for inbound and outbound calls. The browser, Node.js CLI and JavaScript library use the same model. You can run them offline without a provider account, API key or package install. The calculator makes no calls and sends no traffic to providers.
 
 ## What the directory covers
 
-The first edition covers 59 limits across 12 providers, checked against public documentation on 29 December 2026. Each row records the plan, scope, direction, unit, overflow behaviour, settings, check date and source links. A blank allocation in the calculator means you need a number from your account.
+This edition covers **124 limits across 27 providers** with 69 distinct source links, checked on 29 December 2026. Of these records, 108 list a number and 16 require your own allocation. Each row records the plan, scope, direction, unit, overflow behaviour, settings, check date and source links. A blank allocation in the calculator means you need a number from your account.
 
 | Layer | Providers | What to verify |
 | --- | --- | --- |
-| Voice agents | Vapi, Retell AI, ElevenLabs, Bolna, Bland AI | Shared lines, reserved capacity, queueing, paid burst and hourly or daily quotas |
-| Calling | Twilio, Telnyx, Plivo, Exotel | Active call legs, route, account type, region and new starts per second |
-| Speech and realtime sessions | Deepgram, Microsoft Azure, Sarvam AI | Open streams per call, shared endpoints and new requests per minute |
+| Voice agents | Vapi, Retell AI, ElevenLabs, Bolna, Bland AI, LiveKit, Synthflow, Smallest AI, Cartesia | Shared lines, reserved capacity, queueing, paid burst and hourly or daily quotas |
+| Calling | Twilio, Telnyx, Plivo, Exotel, Vonage, SignalWire, Bandwidth, Sinch, AWS (Connect and Chime SDK) | Active call legs, route, account type, region and new starts per second |
+| Speech and realtime sessions | Deepgram, Microsoft Azure, Sarvam AI, AWS (Transcribe), Google Cloud, LiveKit, AssemblyAI, Cartesia, Gladia, Rev AI, Soniox, Speechmatics | Open streams per call, shared endpoints and new requests per minute |
 
 One call can use several independent pools. Include only the services you provision on its path. A managed platform may supply its own speech service. In that case, an unrelated personal speech API quota tells you nothing about the call.
 
-## Run the calculator
+## Try a call path
+
+Choose a preset in **Examples**, or pass its JSON file to the CLI. These examples use illustrative traffic. Replace the sample allocations with your own.
+
+| Scenario | What to check | Result with the supplied inputs |
+| --- | --- | --- |
+| [Shared speech model](examples/livekit.json) | [LiveKit](https://docs.livekit.io/deploy/admin/quotas-and-limits/) has separate pools for the agent and each speech model. Two other sessions occupy STT connections. | Three free STT streams allow 48 three-minute attempts per hour at 80% occupancy. |
+| [Warm transfers](examples/transfers.json) | Reserve two of four outbound starts per second for [Synthflow warm transfers](https://docs.synthflow.ai/concurrency). | The 120-attempt hour fits, but only two of four new dials fit in the first second. |
+| [Two streams per call](examples/streams.json) | Start two [Amazon Transcribe](https://docs.aws.amazon.com/general/latest/gr/transcribe.html) streams per [Bandwidth](https://dev.bandwidth.com/docs/voice/programmable-voice/rateLimits/) call, with one stream already in use. | Twelve complete pairs support 144 attempts per hour. Five of seven simultaneous starts fit. |
+
+**Read the scope before combining limits.** A provider can count a socket, a speech generation, an API start or an active call. Use one duration per run. When a speech stream lasts for only a short part of each call, run that pool separately using its measured duration and burst size. A pacing ceiling may exceed the contracted rate. For a shared pool, reserve other traffic with `used`.
+
+## Build from source
 
 Use Node.js 22.12 or newer. From the project root, run the tests and build the standalone calculator.
 
@@ -55,11 +71,16 @@ Adding three lines addresses the hourly target. You still need to pace those fiv
 ```sh
 node bin/estimate.mjs --defaults
 node bin/estimate.mjs --providers
+node bin/estimate.mjs --search "LiveKit Ship STT"
+node bin/estimate.mjs --search "outbound CPS"
+node bin/estimate.mjs --markdown examples/streams.json
 node bin/estimate.mjs examples/outbound.json
 node bin/estimate.mjs --markdown examples/burst.json
 node bin/estimate.mjs --markdown < examples/inbound.json
 echo '{"attempts":240,"limits":[{"id":"plivo-in-pro"},{"id":"plivo-in-pro-cps"}]}' | node bin/estimate.mjs -
 ```
+
+Search works offline and returns matching rows as JSON. It combines terms in any order and accepts CPS, RPM, inbound and outbound.
 
 The default output is JSON. A file or standard input must contain a single scenario. The CLI rejects unknown fields and invalid numbers with exit code 1. Pass `result.inputs` to repeat a calculation. It includes the numeric caps used in the estimate, so a future change to a published allocation won't silently change that number. Keep the registry version with any historical report.
 

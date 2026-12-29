@@ -1,3 +1,4 @@
+import { demand } from './traffic.mjs';
 import registry from '../data/providers.json' with { type: 'json' };
 
 export const metrics = Object.freeze({
@@ -70,8 +71,7 @@ const windows = {cps:3600, rpm:60, hourly:1, daily:1};
 export function calculate(input = {}) {
   const inputs = normalize(input);
   const {attempts,seconds,utilization,burst,limits} = inputs;
-  const slotSeconds = attempts * seconds;
-  const needed = Math.ceil(slotSeconds * 100 / (3600 * utilization));
+  const { offeredLoad, needed } = demand(inputs);
   const checks = limits.map(({id,cap,used,units}) => {
     const {provider,product,plan,metric,behavior,settings} = lookup(id);
     const held = concurrent(metric);
@@ -92,7 +92,7 @@ export function calculate(input = {}) {
   const planned = minimum('planned');
   const startCapacity = minimum('startCapacity');
   return {
-    inputs, checks, offeredLoad:slotSeconds / 3600, needed,
+    inputs, checks, offeredLoad, needed,
     slots:held.length ? Math.min(...held.map(r=>r.slots)) : null,
     maximum:minimum('maximum'), planned, shortfall:Math.max(0,attempts - planned),
     bottlenecks:matching('planned',planned),

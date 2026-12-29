@@ -2,12 +2,13 @@
 // The three modules have a fixed order, named exports and single-line imports.
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {Script} from 'node:vm';
+import { examples } from '../src/examples.mjs';
 const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const contents = name => read('src/'+name+'.mjs')
   .replace(/^import .*;$/gm,'').replace(/^export (const|function) /gm,'$1 ');
 const script = "'use strict';\nconst registry = "+read('data/providers.json')+';\n'+
-  ['model','report','calculator'].map(contents).join('\n')+
-  "\nmountCalculator(document.getElementById('calculator'));";
+  ['traffic','model','report','calculator'].map(contents).join('\n')+
+  "\nmountCalculator(document.getElementById('calculator'), { examples: "+JSON.stringify(examples)+" });";
 new Script(script);
 const inline = name => 'data:'+(name.endsWith('.svg')?'image/svg+xml':'font/woff2')+
   ';base64,'+readFileSync(new URL('../assets/'+name,import.meta.url)).toString('base64');

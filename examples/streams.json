@@ -1,0 +1,13 @@
+{
+  "direction": "outbound",
+  "attempts": 180,
+  "seconds": 240,
+  "utilization": 80,
+  "burst": 7,
+  "limits": [
+    { "id": "bandwidth-voice-active" },
+    { "id": "bandwidth-voice-cps" },
+    { "id": "aws-transcribe", "units": 2, "used": 1 },
+    { "id": "aws-transcribe-start", "units": 2 }
+  ]
+}

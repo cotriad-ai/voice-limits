@@ -53,3 +53,14 @@ test('renders account-specific limits, ceilings, exceptions and mixed check date
   assert.ok(output.includes('A \\| B'));
   assert.equal(output.split('Shared pool.').length - 1, 1);
 });
+
+test('the README tracks the registry, source links and account-specific limits', () => {
+  const overview = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const providers = new Set(rows.map(row=>row.provider));
+  const sources = new Set(rows.flatMap(row=>row.sources));
+  const account = rows.filter(row=>row.value === null).length;
+  assert.ok(overview.includes(rows.length+' limits across '+providers.size+' providers'));
+  assert.ok(overview.includes(sources.size+' distinct source links'));
+  assert.ok(overview.includes((rows.length-account)+' list a number and '+account+' require'));
+  for (const name of providers) assert.ok(overview.includes(name), name);
+});

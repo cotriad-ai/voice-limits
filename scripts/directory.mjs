@@ -99,11 +99,12 @@ export function directory(rows) {
   const checked = dates.length === 1 ? 'Sources checked on ' + dates[0] + '.' : 'Check dates appear beside each limit.';
   const sections = [...providers.keys()].sort().map(p => section(p, providers.get(p), dates.length > 1));
   return [
+    '<a href="https://cotriad.ai/"><img src="../assets/cotriad-logo.svg" width="146" alt="cotriad.ai"></a>',
     '# Voice provider limits',
     `${providers.size} providers · ${rows.length} limits · ${checked}`,
     'Check how many calls can stay open and how quickly new ones can start. A carrier may count several SIP requests for one dial. Speech services can count streams or connection attempts separately.',
     'Use your account settings for planning. **Custom** means the number depends on the account or agreement. **Up to** marks a published ceiling. A limit for both directions can apply to a shared pool. Check the notes before combining traffic.',
-    '[Source data](../data/providers.json) · [JSON Schema](../data/schema.json)',
+    '[Open the calculator](https://cotriad.ai/tools/voice-limits) · [Source data](../data/providers.json) · [JSON Schema](../data/schema.json)',
     ...sections,
     '<!-- Generated from data/providers.json with npm run directory. -->\n'
   ].join('\n\n');

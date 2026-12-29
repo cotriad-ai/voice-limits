@@ -103,3 +103,26 @@ test('input errors go to stderr without a stack trace or partial result', () => 
     assert.doesNotMatch(stderr, /\n\s+at /);
   }
 });
+
+test('CLI search selects a plan and excludes incompatible directions', () => {
+  const ids = text => JSON.parse(output(['--search', text])).map(row => row.id);
+  assert.deepEqual(ids('LiveKit Ship STT'), ['livekit-ship-stt']);
+  assert.deepEqual(ids('outbound Vonage CPS'), ['vonage-outbound']);
+  assert.deepEqual(ids('inbound Vonage CPS'), []);
+  assert.deepEqual(ids('Synthflow CAPS'), ['synthflow-caps']);
+  assert.equal(run(['--search', ' ']).status, 1);
+  assert.equal(run(['--search', 'AWS', '--markdown']).status, 1);
+});
+
+test('documented example files reproduce their planning and burst limits', () => {
+  for (const [name, planned, above, first] of [
+    ['livekit', 48, 0, 'livekit-build-stt'],
+    ['transfers', 144, 2, 'synthflow-concurrency'],
+    ['streams', 144, 2, 'aws-transcribe']
+  ]) {
+    const r = JSON.parse(output([example(name)]));
+    assert.equal(r.planned, planned);
+    assert.equal(r.burst.above, above);
+    assert.deepEqual(r.bottlenecks, [first]);
+  }
+});

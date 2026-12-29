@@ -1,11 +1,22 @@
-import { calculate, choices, concurrent, defaults, lookup, metrics, providers, ranges } from './model.mjs';
+import { calculate, choices, defaults, lookup, metrics, providers, ranges } from './model.mjs';
 import { markdown } from './report.mjs';
 
 const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+const count = (n, noun) => fmt(n) + ' ' + noun + (n === 1 ? '' : 's');
+const maxLimits = 12;
 const esc = value => String(value).replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-const label = row => row.provider === 'Custom' ? row.product :
-  row.provider + ' · ' + (['Twilio','Deepgram','Microsoft Azure','Sarvam AI','Telnyx'].includes(row.provider) ? row.product : row.plan);
+// Keep names short, but distinguish plans and separate quotas on the same plan.
+function label(row) {
+  if (row.provider === 'Custom') return row.product;
+  const family = providers.filter(r => r.provider === row.provider);
+  const product = family.filter(r => r.product === row.product);
+  const parts = [row.provider];
+  if (family.length !== product.length) parts.push(row.product);
+  if (parts.length === 1 || product.some(r => r.plan !== row.plan)) parts.push(row.plan);
+  if (product.some(r => r.plan === row.plan && r.metric !== row.metric)) parts.push(metrics[row.metric]);
+  return parts.join(' · ');
+}
 const compatible = (row,dir) => row.direction === 'both' || row.direction === dir;
 const sources = row => row.sources.map((url,i) =>
   `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">Source ${i+1} ↗</a>`).join(' ');
@@ -18,6 +29,22 @@ const num = (key,value,title,index='',suffix='') => {
     value="${value ?? ''}" placeholder="Enter cap">${suffix ? `<small>${suffix}</small>` : ''}</span></label>`;
 };
 const planText = r => unique([r.provider,r.plan,r.product,metrics[r.metric]]).join(' · ');
+function searchTerms(query) {
+  return query.toLowerCase()
+    .replace(/\b(?:calls|starts)\s+per\s+second\b/g, 'cps')
+    .replace(/\brequests\s+per\s+minute\b/g, 'rpm')
+    .replace(/\bcalls\s+per\s+hour\b/g, 'hourly')
+    .replace(/\bcalls\s+per\s+day\b/g, 'daily')
+    .split(/\s+/).filter(Boolean);
+}
+function matchesSearch(row, terms) {
+  const text = [planText(row),row.settings,row.behavior,row.scope,row.id].join(' ').toLowerCase();
+  return terms.every(term => {
+    if (['cps','rpm','hourly','daily'].includes(term)) return row.metric === term;
+    if (term === 'inbound' || term === 'outbound') return compatible(row,term);
+    return text.includes(term);
+  });
+}
 const options = (rows,value) => rows.map(r =>
   `<option value="${r.id}" ${r.id===value?'selected':''}>${esc(planText(r))}</option>`).join('');
 const unique = values => [...new Set(values)];
@@ -48,7 +75,7 @@ function limitCard(item,i,state) {
 function chart(r) {
   const n = r.inputs.attempts;
   const perHour = Math.max(1,n,r.planned,r.maximum);
-  return `<div class="vl-chart" role="img" aria-label="Hourly volume and capacity">
+  return `<div class="vl-chart" role="img" aria-label="Hourly target ${fmt(n)}, planned capacity ${fmt(r.planned)}, full occupancy ${fmt(r.maximum)}">
     ${[['Target',n],['Planned',r.planned],['Full occupancy',r.maximum]].map(([name,value],i)=>
       `<div><span>${name}</span><div><i class="vl-bar-${i}" style="width:${100*value/perHour}%"></i></div><b>${fmt(value)}</b></div>`).join('')}
     </div>`;
@@ -57,6 +84,7 @@ function resultHTML(r, saved) {
   const {inputs,shortfall,planned,slots,needed,burst,coverage}=r;
   const first = r.bottlenecks.map(id=>esc(label(lookup(id)))).join(' + ');
   const diff = saved ? planned - saved.planned : 0;
+  const load = r.offeredLoad.toLocaleString('en-US', {maximumFractionDigits: 6});
   return `<div class="vl-dark">
     <div class="vl-flex"><span class="vl-tag">Busy hour · ${inputs.direction}</span>
     <span class="vl-status ${shortfall?'vl-amber':''}">${shortfall?fmt(shortfall)+' below target':'Within plan'}</span></div>
@@ -76,12 +104,12 @@ function resultHTML(r, saved) {
        ${x.extra||x.burstExcess?`<p>${esc(x.behavior)}</p>`:''}</div>`).join('')}
     ${!coverage.concurrency?'<p class="vl-warn">Add a concurrent call or stream limit to check available slots.</p>':''}
     <div class="vl-burst">
-      <h3>${fmt(burst.within)} of ${fmt(burst.requested)} starts fit in one second</h3>
+      <h3>${fmt(burst.within)} of ${count(burst.requested,'start')} ${burst.requested===1?'fits':'fit'} in one second</h3>
       <p>${burst.above?fmt(burst.above)+' above the limits for '+burst.constraints.map(id=>esc(label(lookup(id)))).join(', ')+'. ':' '}This separate check assumes all free slots are idle and the full unused rate allowance is available.</p>
       ${!coverage.cps?'<p class="vl-warn">No per-second rate selected. A shorter burst limit may still apply.</p>':''}
     </div>
     <details><summary>How the estimate works</summary>
-      <p>${fmt(inputs.attempts)} attempts × ${fmt(inputs.seconds)} seconds ÷ 3,600 = ${fmt(r.offeredLoad)} occupied slots on average. Divide by ${fmt(inputs.utilization)}% and round up to get ${fmt(needed)} slots.</p>
+      <p>${count(inputs.attempts,'attempt')} × ${count(inputs.seconds,'second')} ÷ 3,600 ${Number.isInteger(r.offeredLoad)?'=':'≈'} ${load} occupied slot${r.offeredLoad===1?'':'s'} on average. Divide by ${fmt(inputs.utilization)}% and round up to get ${count(needed,'slot')}.</p>
       <p>The hourly estimate assumes steady traffic and checks only the limits you add. We apply the occupancy target only to calls and streams. We fit whole attempts in each rate window, then use the lowest capacity across your selections. The whole remaining daily allowance can go to this hour.</p>
       <p>Check actual call overlap, setup time, retries and temporary limits. Queues, paid burst allowances and successful outcomes need separate checks.</p>
     </details>
@@ -91,13 +119,23 @@ function resultHTML(r, saved) {
 function editable(input) {
   return {...input,limits:input.limits.map(({id,cap=lookup(id).value,used=0,units=1})=>({id,cap,used,units}))};
 }
-export function mountCalculator(root) {
+export function searchProviders(query, {metric='', direction=''} = {}) {
+  const terms = searchTerms(query);
+  return providers.filter(r => (!metric || metric===r.metric) &&
+    (!direction || compatible(r,direction)) && matchesSearch(r,terms));
+}
+
+export function mountCalculator(root, {examples={}} = {}) {
   let state=editable(defaults), saved=null, result;
   const $=s=>root.querySelector(s);
   const say=text=>{$('.vl-message').textContent=text;};
   root.classList.add('voice-limits');
   root.innerHTML=`<div class="vl-toolbar"><div class="vl-actions">
-    <button data-action="reset">Reset example</button><button data-action="save">Compare plan</button>
+    ${Object.keys(examples).length ? `<select class="vl-examples" aria-label="Load an example">
+      <option value="">Examples</option>
+      ${Object.keys(examples).map(name=>`<option>${esc(name)}</option>`).join('')}
+    </select>` : ''}
+    <button data-action="reset">Reset</button><button data-action="save">Compare plan</button>
     <button data-action="import">Import JSON</button><input type="file" accept=".json,application/json" hidden>
     </div><div class="vl-actions">
     <button data-action="export">Save JSON</button><button data-action="csv">Export CSV</button>
@@ -116,20 +154,22 @@ export function mountCalculator(root) {
       <div class="vl-list"></div>
     </section>`;
   function directory() {
-    const query=$('[type=search]').value.trim().toLowerCase();
+    const query=$('[type=search]').value;
+    const full=state.limits.length>=maxLimits;
     const metric=$('.vl-filters select').value, direction=$('.vl-filters select:last-child').value;
-    const matches=providers.filter(r=>(!metric||metric===r.metric)&&(!direction||compatible(r,direction))&&
-      [planText(r),r.settings,r.behavior,r.scope,r.id].join(' ').toLowerCase().includes(query));
-    $('.vl-list').innerHTML=`<p role="status">${matches.length} matching limits</p>`+matches.map(r=>{
+    const matches=searchProviders(query,{metric,direction});
+    $('.vl-list').innerHTML=`<p role="status">${count(matches.length,'matching limit')}</p>`+matches.map(r=>{
       const chosen=state.limits.some(l=>l.id===r.id);
       const fits=compatible(r,state.direction);
+      const action=chosen?'In your plan':full?'Remove a limit first':fits?'Add to calculator ↑':'Switch to '+r.direction+' first';
       return `<details><summary><span>${esc(r.provider)}<small>${esc(r.product)}</small></span>
         <span>${esc(r.plan)}<small>${r.direction==='both'?'Inbound & outbound':r.direction}</small></span>
-        <span>${r.value===null?'Check account':(/up to \d+/i.test(r.scope)?'Up to ':'')+fmt(r.value)}<small>${metrics[r.metric]}</small></span></summary>
-        <div>${facts(r)}<button data-use="${r.id}" ${chosen||!fits?'disabled':''}>${chosen?'In your plan':fits?'Add to calculator ↑':'Switch to '+r.direction+' first'}</button></div></details>`;
+        <span>${r.value===null?'Check account':(Number(/^Up to (\d+)/i.exec(r.scope)?.[1])===r.value?'Up to ':'')+fmt(r.value)}<small>${metrics[r.metric]}</small></span></summary>
+        <div>${facts(r)}<button data-use="${r.id}" ${chosen||full||!fits?'disabled':''}>${action}</button></div></details>`;
     }).join('');
   }
   function render() {
+    const full=state.limits.length>=maxLimits;
     $('.vl-form').innerHTML=`<div class="vl-flex"><h2>Call traffic</h2>
       <select aria-label="Call direction" class="vl-dir"><option value="outbound">Outbound</option><option value="inbound">Inbound</option></select></div>
       <div class="vl-pair">${num('attempts',state.attempts,'Busiest hour','','calls')}
@@ -140,8 +180,8 @@ export function mountCalculator(root) {
       <div class="vl-flex vl-heading"><h2>Your limits</h2><a href="#providers">Browse list ↓</a></div>
       <p>Use the cap for each service on your call path. Enter other traffic under “In use” and the lines, streams or requests each attempt needs under “Per attempt”.</p>
       ${state.limits.map((l,i)=>limitCard(l,i,state)).join('')}
-      <label class="vl-add">Add another limit<select aria-label="Add another limit">
-        <option value="">Select a provider or custom limit</option>
+      <label class="vl-add">Add another limit<select aria-label="Add another limit" ${full?'disabled':''}>
+        <option value="">${full?'Remove a limit first':'Select a provider or custom limit'}</option>
         ${options(choices.filter(r=>compatible(r,state.direction)&&!state.limits.some(x=>x.id===r.id)),'')}
       </select></label>
       <p>Use one plan per service. Add each relevant cap, including hourly and daily quotas. Values stay in this browser.</p>`;
@@ -157,13 +197,13 @@ export function mountCalculator(root) {
       result=null;
       $('.vl-results').innerHTML=`<div class="vl-review" role="alert"><h3>Check your inputs</h3><p>${esc(e.message)}</p></div>`;
     }
-    $('.vl-mobile').textContent=result?fmt(result.planned)+' attempts / hour · See results ↓':'Check the highlighted inputs ↓';
+    $('.vl-mobile').textContent=result?count(result.planned,'attempt')+' / hour · See results ↓':'Check your inputs ↓';
     for (const key of ['save','export','csv','report','print']) $('[data-action='+key+']').disabled=!result;
   }
   function insert(id,index) {
     if(!id)return;
     const item={id,cap:lookup(id).value,used:0,units:1};
-    if(index===undefined && state.limits.length>=12){say('Remove a limit before adding a thirteenth.');return;}
+    if(index===undefined && state.limits.length>=maxLimits){say('Remove a limit before adding another.');render();return;}
     if(state.limits.some((l,i)=>l.id===id&&index!==i)){say('That limit is already in your plan.');render();return;}
     if(index===undefined) state.limits.push(item); else state.limits[index]=item;
     render();
@@ -182,13 +222,20 @@ export function mountCalculator(root) {
   });
   root.addEventListener('change',async e=>{
     const t=e.target;
+    // Search already updated on input. Replacing rows on blur swallows the first click.
+    if(t.type==='search')return;
     if(t.closest('.vl-filters')){directory();return;}
     say('');
-    if(t.type==='file'&&t.files[0]){
+    if(t.type==='select-one' && t.matches('.vl-examples') && t.value){
+      const name=t.value;
+      t.value='';
+      loadPlan(examples[name]);
+      say('Loaded example · '+name+'. Check the sample allocations against your account.');
+    } else if(t.type==='file'&&t.files[0]){
       try {
         if(t.files[0].size>32000)throw new Error('Use a scenario smaller than 32 KB.');
-        state=calculate(JSON.parse(await t.files[0].text())).inputs;
-        render();say('Loaded your plan.');
+        loadPlan(JSON.parse(await t.files[0].text()));
+        say('Loaded your plan.');
       }catch(err){say('Could not load this plan. '+err.message);}
       t.value='';
     } else if(t.matches('.vl-dir')){
@@ -222,4 +269,10 @@ export function mountCalculator(root) {
   });
   render();
   if(location.hash==='#providers')$('#providers').scrollIntoView();
+  function loadPlan(input) {
+    state=calculate(input).inputs;
+    render();
+    say('');
+  }
+  return {loadPlan};
 }

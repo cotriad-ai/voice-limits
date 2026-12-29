@@ -2,10 +2,13 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { calculate, defaults, providers } from '../src/model.mjs';
+import { searchProviders } from '../src/calculator.mjs';
 import { markdown } from '../src/report.mjs';
 
-const help = `voice-limits [--markdown] [scenario.json | -]
-voice-limits --defaults | --providers | --help
+const help = `Voice agent capacity calculator · cotriad.ai
+
+voice-limits [--markdown] [scenario.json | -]
+voice-limits --defaults | --providers | --search "query" | --help
 
 Estimate call capacity from a JSON file or pipe a scenario to standard input.
 Use - to require standard input. Without input, the calculator runs its example.
@@ -13,6 +16,7 @@ Use - to require standard input. Without input, the calculator runs its example.
   --markdown   Write a Markdown report instead of the JSON result
   --defaults   Print a scenario you can edit
   --providers  Print provider records, IDs and source links as JSON
+  --search     Filter the registry, e.g. --search "LiveKit Ship STT"
   --help, -h   Show this guide
 
 Set attempts for the busy hour, seconds per attempt, utilization as a percentage
@@ -44,11 +48,17 @@ function main() {
       help: { type: 'boolean', short: 'h' },
       defaults: { type: 'boolean' },
       providers: { type: 'boolean' },
+      search: { type: 'string' },
       markdown: { type: 'boolean' }
     }
   });
   if (values.help) return help;
   if (positionals.length > 1) throw new Error('Pass one scenario file or - for standard input.');
+  if (values.search !== undefined) {
+    if (positionals.length || values.markdown || values.providers || values.defaults || !values.search.trim())
+      throw new Error('Pass --search on its own with a nonempty search term.');
+    return JSON.stringify(searchProviders(values.search), null, 2) + '\n';
+  }
   if (values.defaults || values.providers) {
     if (positionals.length || values.markdown || (values.providers && values.defaults))
       throw new Error('Use --defaults or --providers on its own.');

@@ -1,6 +1,6 @@
 {
   "name": "voice-limits",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "An open registry of voice provider limits and a calculator for call capacity and start rates.",
   "type": "module",
   "license": "MIT",

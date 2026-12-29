@@ -1,5 +1,5 @@
 .voice-limits {
-  --ink:#18172f; --muted:#585b73; --edge:#dedfeb; --violet:#5143b4; --gap:clamp(18px,2.2vw,32px);
+  --ink:#16142a; --muted:var(--text-muted,#59556f); --edge:var(--line,#e2e0f1); --violet:var(--purple-dark,#5450b5); --gap:clamp(18px,2.2vw,32px);
   text-align:left; color:var(--ink); font:400 15px/1.5 var(--font-body,system-ui,sans-serif);
   font-variant-numeric:tabular-nums; scroll-margin-top:110px; overflow-wrap:anywhere;
 }
@@ -19,17 +19,21 @@
 .voice-limits :is(.vl-flex,.vl-toolbar,.vl-actions) {display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; justify-content:space-between}
 .voice-limits .vl-toolbar {margin:0 0 16px}
 .voice-limits .vl-actions {justify-content:flex-start}
-.voice-limits .vl-actions button {border:1px solid var(--edge); background:#fff; padding:7px 12px; border-radius:10px; font-size:13px}
-.voice-limits .vl-actions [data-action=save] {background:#eae8ff; border-color:#ccc6f3}
+.voice-limits .vl-actions button {border:1px solid var(--edge); background:#fff; min-height:38px; padding:7px 13px; border-radius:12px; font-size:13px}
+.voice-limits .vl-actions [data-action=save] {background:var(--violet); color:white; border-color:var(--violet)}
+.voice-limits .vl-actions button:hover:not(:disabled) {text-decoration:none; border-color:var(--violet); box-shadow:0 3px 8px #5450b520}
+.voice-limits .vl-examples {width:116px; min-height:38px; padding:7px 9px; font-size:13px; font-weight:600; color:var(--violet); border-color:var(--edge); border-radius:12px}
 .voice-limits .vl-message:not(:empty) {background:#f0edff; border-radius:9px; padding:12px 16px; margin-bottom:14px}
 .voice-limits .vl-grid {display:grid; grid-template-columns:minmax(340px, .92fr) minmax(0,1.48fr); align-items:start; gap:24px}
 .voice-limits :is(.vl-pane,.vl-directory) {border:1px solid var(--edge); border-radius:21px; background:white; box-shadow:0 15px 44px -29px #211b6054}
 .voice-limits :is(.vl-form,.vl-review,.vl-directory) {padding:var(--gap)}
-.voice-limits .vl-dir {width:auto; background:#f5f4ff; color:#483d9d; font-size:14px; font-weight:600; min-height:36px; padding-block:6px}
+.voice-limits .vl-dir {width:auto; background:#f5f4ff; color:var(--violet); font-size:14px; font-weight:600; min-height:36px; padding-block:6px}
 .voice-limits label {font-size:13px; font-weight:600; display:block}
 .voice-limits .vl-box {margin-top:6px; display:flex; align-items:center; border:1px solid #cdd0dd; border-radius:9px}
-.voice-limits .vl-box input {border:0; appearance:textfield; font-size:16px}
-.voice-limits .vl-box small {font-size:12px; font-weight:500; color:var(--muted); padding-right:10px}
+.voice-limits .vl-box input {flex:1; width:0; border:0; appearance:textfield; font-size:16px}
+.voice-limits .vl-box small {white-space:nowrap; flex:none; font-size:12px; font-weight:500; color:var(--muted); padding-right:10px}
+.voice-limits .vl-box:focus-within {border-color:var(--violet); box-shadow:0 0 0 3px #7470d632}
+.voice-limits .vl-box input:focus-visible {outline:none}
 .voice-limits input::-webkit-inner-spin-button {appearance:none}
 .voice-limits input:invalid {background:#fff4e9; box-shadow:0 0 0 1px #bf6635}
 .voice-limits .vl-pair, .voice-limits .vl-trio {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0 12px}
@@ -40,7 +44,7 @@
 .voice-limits .vl-add {margin:18px 0 10px}
 .voice-limits .vl-limit button {font-size:12px}
 .voice-limits .vl-results {overflow:hidden; position:sticky; top:calc(var(--site-nav-height,0px) + 12px)}
-.voice-limits .vl-dark {background:radial-gradient(ellipse at 98% 5%,#433b7a 0,transparent 57%),#19182f; color:white; padding:var(--gap)}
+.voice-limits .vl-dark {background:radial-gradient(ellipse at 98% 5%,#474287 0,transparent 58%),var(--night,#211e3d); color:white; padding:var(--gap)}
 .voice-limits .vl-dark p {color:#e1dfff; font-size:15px}
 .voice-limits .vl-tag {font:500 13px/1.4 var(--font-mono,JetBrains,monospace); color:#c4bffc; text-transform:uppercase; letter-spacing:.06em}
 .voice-limits .vl-status {background:#b5f0d3; color:#143c2d; border-radius:24px; padding:5px 12px; font-size:13px; font-weight:650}
@@ -51,13 +55,13 @@
 .voice-limits .vl-stats b {display:block; font:750 26px/1.2 var(--font-display,system-ui); color:white}
 .voice-limits .vl-chart>div {display:grid; grid-template-columns:110px 1fr minmax(3ch,auto); align-items:center; gap:10px; margin-top:8px; font-size:14px; color:#e5e4fa}
 .voice-limits .vl-chart>div>div {height:10px; border-radius:6px; background:#ffffff20}
-.voice-limits .vl-chart i {display:block; height:100%; border-radius:6px; background:#b5a8ff}
-.voice-limits .vl-chart .vl-bar-1 {background:#71daaa}
+.voice-limits .vl-chart i {display:block; height:100%; border-radius:6px; background:#aca8f4}
+.voice-limits .vl-chart .vl-bar-1 {background:var(--green-light,#7cd3a4)}
 .voice-limits .vl-chart .vl-bar-2 {background:#989bb8}
 .voice-limits .vl-dark .vl-delta {margin-top:14px}
 .voice-limits .vl-dark button {color:#92edbf; margin-left:8px}
 .voice-limits .vl-check {padding:16px 0; border-bottom:1px solid var(--edge)}
-.voice-limits .vl-check b {color:#326849}
+.voice-limits .vl-check b {color:var(--green-dark,#286a47)}
 .voice-limits .vl-warn {font-weight:600; color:#90430c}
 .voice-limits .vl-burst {background:#f3f2ff; padding:16px 18px; margin:18px 0; border-radius:12px}
 .voice-limits .vl-directory {margin-top:32px; scroll-margin-top:110px}
@@ -76,7 +80,12 @@
  .voice-limits .vl-grid {grid-template-columns:minmax(0,1fr); gap:18px}
  .voice-limits .vl-results {position:static}
  .voice-limits .vl-actions {gap:6px}
- .voice-limits .vl-actions button {padding:7px 9px}
+ .voice-limits .vl-examples {width:99px; min-height:42px}
+ .voice-limits .vl-actions:has(.vl-examples) {display:grid; width:100%; grid-template-columns:1fr 1fr}
+ .voice-limits .vl-actions:has(.vl-examples) select {width:100%}
+ .voice-limits :is(.vl-pair,.vl-trio) {align-items:end}
+ .voice-limits .vl-filters :is(input,select) {font-size:16px}
+ .voice-limits .vl-actions button {padding:7px 8px; min-height:42px}
  .voice-limits .vl-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
  .voice-limits .vl-filters input {grid-column:1/-1}
  .voice-limits .vl-list summary {grid-template-columns:1fr .8fr 20px; font-size:14px; gap:4px 10px}
@@ -88,16 +97,24 @@
  .voice-limits .vl-stats b {font-size:22px}
  .voice-limits .vl-results .vl-dark {padding:20px 16px}
 }
+@media (max-width:370px) {
+ .voice-limits .vl-actions button {font-size:12px; padding-inline:5px}
+ .voice-limits .vl-form .vl-dir {padding-inline:7px; font-size:13px}
+ .voice-limits .vl-form h2 {font-size:21px}
+ .voice-limits .vl-pair {column-gap:10px}
+ .voice-limits .vl-box input {padding-inline:6px}
+ .voice-limits .vl-box small {padding-right:5px}
+}
 @media print {
  .voice-limits :is(.vl-toolbar,.vl-directory,button,.vl-message) {display:none}
  .voice-limits .vl-grid {display:block}
- .voice-limits .vl-results {position:static}
+ .voice-limits .vl-results {position:static; overflow:visible}
  .voice-limits .vl-dark {print-color-adjust:exact; -webkit-print-color-adjust:exact}
  .voice-limits :is(.vl-limit,.vl-check,.vl-dark,.vl-burst) {break-inside:avoid}
 }
 
 .voice-limits .vl-mobile {display:none}
 @media screen and (max-width:850px) {
-  .voice-limits .vl-mobile {display:block; position:sticky; top:var(--site-nav-height,0); z-index:2; margin:0 0 12px; padding:12px 14px; color:#9ceec7; background:#19182f; border-radius:12px; text-align:center}
+  .voice-limits .vl-mobile {display:block; position:sticky; top:var(--site-nav-height,0); z-index:2; margin:0 0 12px; padding:12px 14px; color:#9ceec7; background:var(--night,#211e3d); border-radius:12px; text-align:center}
   .voice-limits .vl-results {scroll-margin-top:150px}
 }

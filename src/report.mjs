@@ -13,7 +13,7 @@ export function markdown(result) {
     return row.product === metrics[row.metric] ? title(id) : title(id) + ' · ' + metrics[row.metric];
   }).join(', ');
   const lines = [
-    '# Voice capacity estimate',
+    '# Voice capacity estimate · cotriad.ai',
     '',
     'The plan calls for **' + count(attempts, direction + ' attempt') + '** in the busiest hour. ' +
       'Each attempt lasts ' + count(seconds, 'second') + '. Target occupancy is ' + utilization + '%.',

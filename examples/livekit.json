@@ -1,0 +1,12 @@
+{
+  "direction": "inbound",
+  "attempts": 72,
+  "seconds": 180,
+  "utilization": 80,
+  "burst": 3,
+  "limits": [
+    { "id": "livekit-build-agent" },
+    { "id": "livekit-build-stt", "used": 2 },
+    { "id": "livekit-build-tts" }
+  ]
+}

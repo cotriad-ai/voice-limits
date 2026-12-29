@@ -1,0 +1,11 @@
+{
+  "direction": "outbound",
+  "attempts": 120,
+  "seconds": 240,
+  "utilization": 80,
+  "burst": 4,
+  "limits": [
+    { "id": "synthflow-concurrency", "cap": 16, "used": 4 },
+    { "id": "synthflow-caps", "cap": 4, "used": 2 }
+  ]
+}
