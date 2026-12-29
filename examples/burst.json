@@ -1,0 +1,11 @@
+{
+  "direction": "outbound",
+  "attempts": 80,
+  "seconds": 300,
+  "utilization": 80,
+  "burst": 8,
+  "limits": [
+    { "id": "vapi-core" },
+    { "id": "twilio-api" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "direction": "inbound",
+  "attempts": 84,
+  "seconds": 240,
+  "utilization": 80,
+  "burst": 4,
+  "limits": [
+    { "id": "retell-payg" },
+    { "id": "telnyx-inbound", "cap": 6, "used": 1 }
+  ]
+}
